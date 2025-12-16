@@ -1,0 +1,9 @@
+services:
+  cuadre_caja_bot:
+    build: .
+    container_name: cuadre_caja_bot
+    restart: unless-stopped
+    environment:
+      - BOT_TOKEN=${BOT_TOKEN}
+    volumes:
+      - .:/app

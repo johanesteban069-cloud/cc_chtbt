@@ -1,0 +1,29 @@
+# =========================================================================================
+# ARCHIVO: Dockerfile
+# =========================================================================================
+FROM python:3.11-slim
+
+LABEL maintainer="tu-email@ejemplo.com"
+LABEL description="Bot de Cuadre de Caja"
+
+WORKDIR /app
+
+# Copiar requirements
+COPY requirements.txt .
+
+# Instalar dependencias
+RUN pip install --no-cache-dir --upgrade pip && \
+    pip install --no-cache-dir -r requirements.txt
+
+# Copiar todo el código
+COPY . .
+
+# Crear directorio de datos
+RUN mkdir -p /app/data
+
+# Variable de entorno
+ENV BOT_TOKEN=""
+ENV PYTHONUNBUFFERED=1
+
+# Ejecutar main.py
+CMD ["python", "main.py"]
